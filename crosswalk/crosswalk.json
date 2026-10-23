@@ -1,0 +1,1086 @@
+{
+  "$comment": "Open Agent Lifecycle v0.1 crosswalk: each gate control mapped to the external frameworks it helps you evidence. A mapping means 'passing this control produces evidence relevant to that item', not 'passing this control makes you compliant'. Status per reference: verified = checked against the primary source; verified-secondary = checked against public reproductions because the primary text is paywalled or blocked automated access; unverified = described in words, no identifier claimed. crosswalk.md is generated from this file by src/crosswalk.mjs.",
+  "version": "0.1.0",
+  "checked_on": "2026-10-23",
+  "frameworks": {
+    "nist_ai_rmf": {
+      "name": "NIST AI Risk Management Framework 1.0 (NIST AI 100-1, January 2023)",
+      "short": "NIST AI RMF",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "checked_against": "Primary: subcategory IDs and wording taken from Tables 1 to 4 of the NIST AI 100-1 PDF. Titles here are the first sentence of each subcategory."
+    },
+    "iso_42001": {
+      "name": "ISO/IEC 42001:2023, Annex A (normative) reference control objectives and controls",
+      "short": "ISO/IEC 42001",
+      "url": "https://www.iso.org/standard/42001",
+      "checked_against": "Secondary: the standard is paywalled. Control numbers and short titles were checked against two independent public reproductions that agree on all 38 Annex A controls (a third site we found listed different, wrong numbers, so check your licensed copy). Titles are short names, not ISO text."
+    },
+    "owasp_agentic": {
+      "name": "OWASP Top 10 for Agentic Applications for 2026 (OWASP GenAI Security Project, December 2025)",
+      "short": "OWASP agentic",
+      "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+      "checked_against": "Primary: ASI01 to ASI10 taken from the published PDF. T-numbers (Agentic AI Threats and Mitigations guide) and LLMxx:2025 IDs (Top 10 for LLM Applications 2025) are as cited in Appendix A of that same PDF."
+    },
+    "eu_ai_act": {
+      "name": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "short": "EU AI Act",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "checked_against": "Secondary: article numbers, titles and the paragraphs cited were checked on artificialintelligenceact.eu, which reproduces the official text; EUR-Lex blocked automated access. Most cited articles bind only high-risk systems (see applies_to). Some application dates have been amended since 2024; check the consolidated text."
+    },
+    "other": {
+      "name": "Related specifications and laws",
+      "short": "Other",
+      "url": "",
+      "checked_against": "Context for the control, not a compliance mapping. Status is given per item."
+    }
+  },
+  "references": {
+    "nist_ai_rmf": {
+      "GOVERN 1.1": {
+        "title": "Legal and regulatory requirements involving AI are understood, managed, and documented.",
+        "status": "verified"
+      },
+      "GOVERN 1.3": {
+        "title": "Processes, procedures, and practices are in place to determine the needed level of risk management activities based on the organization’s risk tolerance.",
+        "status": "verified"
+      },
+      "GOVERN 1.5": {
+        "title": "Ongoing monitoring and periodic review of the risk management process and its outcomes are planned and organizational roles and responsibilities clearly defined, including determining the frequency of periodic review.",
+        "status": "verified"
+      },
+      "GOVERN 1.6": {
+        "title": "Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.",
+        "status": "verified"
+      },
+      "GOVERN 1.7": {
+        "title": "Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not increase risks or decrease the organization’s trustworthiness.",
+        "status": "verified"
+      },
+      "GOVERN 2.1": {
+        "title": "Roles and responsibilities and lines of communication related to mapping, measuring, and managing AI risks are documented and are clear to individuals and teams throughout the organization.",
+        "status": "verified"
+      },
+      "GOVERN 2.3": {
+        "title": "Executive leadership of the organization takes responsibility for decisions about risks associated with AI system development and deployment.",
+        "status": "verified"
+      },
+      "GOVERN 3.2": {
+        "title": "Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems.",
+        "status": "verified"
+      },
+      "GOVERN 4.3": {
+        "title": "Organizational practices are in place to enable AI testing, identification of incidents, and information sharing.",
+        "status": "verified"
+      },
+      "GOVERN 6.1": {
+        "title": "Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third-party’s intellectual property or other rights.",
+        "status": "verified"
+      },
+      "GOVERN 6.2": {
+        "title": "Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk.",
+        "status": "verified"
+      },
+      "MANAGE 1.1": {
+        "title": "A determination is made as to whether the AI system achieves its intended purposes and stated objectives and whether its development or deployment should proceed.",
+        "status": "verified"
+      },
+      "MANAGE 1.3": {
+        "title": "Responses to the AI risks deemed high priority, as identified by the MAP function, are developed, planned, and documented.",
+        "status": "verified"
+      },
+      "MANAGE 1.4": {
+        "title": "Negative residual risks (defined as the sum of all unmitigated risks) to both downstream acquirers of AI systems and end users are documented.",
+        "status": "verified"
+      },
+      "MANAGE 2.2": {
+        "title": "Mechanisms are in place and applied to sustain the value of deployed AI systems.",
+        "status": "verified"
+      },
+      "MANAGE 2.3": {
+        "title": "Procedures are followed to respond to and recover from a previously unknown risk when it is identified.",
+        "status": "verified"
+      },
+      "MANAGE 2.4": {
+        "title": "Mechanisms are in place and applied, and responsibilities are assigned and understood, to supersede, disengage, or deactivate AI systems that demonstrate performance or outcomes inconsistent with intended use.",
+        "status": "verified"
+      },
+      "MANAGE 3.1": {
+        "title": "AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented.",
+        "status": "verified"
+      },
+      "MANAGE 3.2": {
+        "title": "Pre-trained models which are used for development are monitored as part of AI system regular monitoring and maintenance.",
+        "status": "verified"
+      },
+      "MANAGE 4.1": {
+        "title": "Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management.",
+        "status": "verified"
+      },
+      "MANAGE 4.2": {
+        "title": "Measurable activities for continual improvements are integrated into AI system updates and include regular engagement with interested parties, including relevant AI actors.",
+        "status": "verified"
+      },
+      "MANAGE 4.3": {
+        "title": "Incidents and errors are communicated to relevant AI actors, including affected communities.",
+        "status": "verified"
+      },
+      "MAP 1.1": {
+        "title": "Intended purposes, potentially beneficial uses, context-specific laws, norms and expectations, and prospective settings in which the AI system will be deployed are understood and documented.",
+        "status": "verified"
+      },
+      "MAP 1.4": {
+        "title": "The business value or context of business use has been clearly defined or – in the case of assessing existing AI systems – re-evaluated.",
+        "status": "verified"
+      },
+      "MAP 1.5": {
+        "title": "Organizational risk tolerances are determined and documented.",
+        "status": "verified"
+      },
+      "MAP 2.1": {
+        "title": "The specific tasks and methods used to implement the tasks that the AI system will support are defined (e.g., classifiers, generative models, recommenders).",
+        "status": "verified"
+      },
+      "MAP 2.2": {
+        "title": "Information about the AI system’s knowledge limits and how system output may be utilized and overseen by humans is documented.",
+        "status": "verified"
+      },
+      "MAP 2.3": {
+        "title": "Scientific integrity and TEVV considerations are identified and documented, including those related to experimental design, data collection and selection (e.g., availability, representativeness, suitability), system trustworthiness, and construct validation.",
+        "status": "verified"
+      },
+      "MAP 3.1": {
+        "title": "Potential benefits of intended AI system functionality and performance are examined and documented.",
+        "status": "verified"
+      },
+      "MAP 3.2": {
+        "title": "Potential costs, including non-monetary costs, which result from expected or realized AI errors or system functionality and trustworthiness – as connected to organizational risk tolerance – are examined and documented.",
+        "status": "verified"
+      },
+      "MAP 3.3": {
+        "title": "Targeted application scope is specified and documented based on the system’s capability, established context, and AI system categorization.",
+        "status": "verified"
+      },
+      "MAP 3.5": {
+        "title": "Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from the GOVERN function.",
+        "status": "verified"
+      },
+      "MAP 4.1": {
+        "title": "Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third party’s intellectual property or other rights.",
+        "status": "verified"
+      },
+      "MAP 5.1": {
+        "title": "Likelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, feedback from those external to the team that developed or deployed the AI system, or other data are identified and documented.",
+        "status": "verified"
+      },
+      "MAP 5.2": {
+        "title": "Practices and personnel for supporting regular engagement with relevant AI actors and integrating feedback about positive, negative, and unanticipated impacts are in place and documented.",
+        "status": "verified"
+      },
+      "MEASURE 1.1": {
+        "title": "Approaches and metrics for measurement of AI risks enumerated during the MAP function are selected for implementation starting with the most significant AI risks.",
+        "status": "verified"
+      },
+      "MEASURE 1.2": {
+        "title": "Appropriateness of AI metrics and effectiveness of existing controls are regularly assessed and updated, including reports of errors and potential impacts on affected communities.",
+        "status": "verified"
+      },
+      "MEASURE 1.3": {
+        "title": "Internal experts who did not serve as front-line developers for the system and/or independent assessors are involved in regular assessments and updates.",
+        "status": "verified"
+      },
+      "MEASURE 2.1": {
+        "title": "Test sets, metrics, and details about the tools used during TEVV are documented.",
+        "status": "verified"
+      },
+      "MEASURE 2.10": {
+        "title": "Privacy risk of the AI system – as identified in the MAP function – is examined and documented.",
+        "status": "verified"
+      },
+      "MEASURE 2.13": {
+        "title": "Effectiveness of the employed TEVV metrics and processes in the MEASURE function are evaluated and documented.",
+        "status": "verified"
+      },
+      "MEASURE 2.3": {
+        "title": "AI system performance or assurance criteria are measured qualitatively or quantitatively and demonstrated for conditions similar to deployment setting(s).",
+        "status": "verified"
+      },
+      "MEASURE 2.4": {
+        "title": "The functionality and behavior of the AI system and its components – as identified in the MAP function – are monitored when in production.",
+        "status": "verified"
+      },
+      "MEASURE 2.5": {
+        "title": "The AI system to be deployed is demonstrated to be valid and reliable.",
+        "status": "verified"
+      },
+      "MEASURE 2.6": {
+        "title": "The AI system is evaluated regularly for safety risks – as identified in the MAP function. The AI system to be deployed is demonstrated to be safe, its residual negative risk does not exceed the risk tolerance, and it can fail safely, particularly if made to operate beyond its knowledge limits.",
+        "status": "verified"
+      },
+      "MEASURE 2.7": {
+        "title": "AI system security and resilience – as identified in the MAP function – are evaluated and documented.",
+        "status": "verified"
+      },
+      "MEASURE 2.8": {
+        "title": "Risks associated with transparency and accountability – as identified in the MAP function – are examined and documented.",
+        "status": "verified"
+      },
+      "MEASURE 3.1": {
+        "title": "Approaches, personnel, and documentation are in place to regularly identify and track existing, unanticipated, and emergent AI risks based on factors such as intended and actual performance in deployed contexts.",
+        "status": "verified"
+      }
+    },
+    "iso_42001": {
+      "A.10.2": {
+        "title": "Allocating responsibilities",
+        "status": "verified-secondary"
+      },
+      "A.10.3": {
+        "title": "Suppliers",
+        "status": "verified-secondary"
+      },
+      "A.3.2": {
+        "title": "AI roles and responsibilities",
+        "status": "verified-secondary"
+      },
+      "A.4.2": {
+        "title": "Resource documentation",
+        "status": "verified-secondary"
+      },
+      "A.4.3": {
+        "title": "Data resources",
+        "status": "verified-secondary"
+      },
+      "A.4.5": {
+        "title": "System and computing resources",
+        "status": "verified-secondary"
+      },
+      "A.5.2": {
+        "title": "AI system impact assessment process",
+        "status": "verified-secondary"
+      },
+      "A.5.4": {
+        "title": "Assessing AI system impact on individuals or groups of individuals",
+        "status": "verified-secondary"
+      },
+      "A.6.2.2": {
+        "title": "AI system requirements and specification",
+        "status": "verified-secondary"
+      },
+      "A.6.2.4": {
+        "title": "AI system verification and validation",
+        "status": "verified-secondary"
+      },
+      "A.6.2.5": {
+        "title": "AI system deployment",
+        "status": "verified-secondary"
+      },
+      "A.6.2.6": {
+        "title": "AI system operation and monitoring",
+        "status": "verified-secondary"
+      },
+      "A.6.2.8": {
+        "title": "AI system recording of event logs",
+        "status": "verified-secondary"
+      },
+      "A.7.4": {
+        "title": "Quality of data for AI systems",
+        "status": "verified-secondary"
+      },
+      "A.8.4": {
+        "title": "Communication of incidents",
+        "status": "verified-secondary"
+      },
+      "A.8.5": {
+        "title": "Information for interested parties",
+        "status": "verified-secondary"
+      },
+      "Main-body clause on planning of changes": {
+        "title": "ISO/IEC 42001:2023 main-body clause on planning changes to the AI management system. The clause number was not verified, so it is described in words.",
+        "status": "unverified"
+      }
+    },
+    "owasp_agentic": {
+      "ASI01": {
+        "title": "Agent Goal Hijack",
+        "status": "verified"
+      },
+      "ASI02": {
+        "title": "Tool Misuse and Exploitation",
+        "status": "verified"
+      },
+      "ASI03": {
+        "title": "Identity and Privilege Abuse",
+        "status": "verified"
+      },
+      "ASI04": {
+        "title": "Agentic Supply Chain Vulnerabilities",
+        "status": "verified"
+      },
+      "ASI05": {
+        "title": "Unexpected Code Execution (RCE)",
+        "status": "verified"
+      },
+      "ASI06": {
+        "title": "Memory & Context Poisoning",
+        "status": "verified"
+      },
+      "ASI07": {
+        "title": "Insecure Inter-Agent Communication",
+        "status": "verified"
+      },
+      "ASI08": {
+        "title": "Cascading Failures",
+        "status": "verified"
+      },
+      "ASI09": {
+        "title": "Human-Agent Trust Exploitation",
+        "status": "verified"
+      },
+      "ASI10": {
+        "title": "Rogue Agents",
+        "status": "verified"
+      },
+      "LLM01:2025": {
+        "title": "Prompt Injection (Top 10 for LLM Applications 2025)",
+        "status": "verified"
+      },
+      "LLM02:2025": {
+        "title": "Sensitive Information Disclosure (Top 10 for LLM Applications 2025)",
+        "status": "verified"
+      },
+      "LLM06:2025": {
+        "title": "Excessive Agency (Top 10 for LLM Applications 2025)",
+        "status": "verified"
+      },
+      "LLM08:2025": {
+        "title": "Vector and Embedding Weaknesses (Top 10 for LLM Applications 2025)",
+        "status": "verified"
+      },
+      "LLM09:2025": {
+        "title": "Misinformation (Top 10 for LLM Applications 2025)",
+        "status": "verified"
+      },
+      "T10": {
+        "title": "Overwhelming Human in the Loop (Agentic AI Threats and Mitigations)",
+        "status": "verified"
+      },
+      "T17": {
+        "title": "Supply Chain Compromise (Agentic AI Threats and Mitigations)",
+        "status": "verified"
+      },
+      "T3": {
+        "title": "Privilege Compromise (Agentic AI Threats and Mitigations)",
+        "status": "verified"
+      },
+      "T4": {
+        "title": "Resource Overload (Agentic AI Threats and Mitigations)",
+        "status": "verified"
+      },
+      "T8": {
+        "title": "Repudiation & Untraceability (Agentic AI Threats and Mitigations)",
+        "status": "verified"
+      }
+    },
+    "eu_ai_act": {
+      "Art. 12": {
+        "title": "Record-keeping",
+        "applies_to": "high-risk",
+        "status": "verified-secondary"
+      },
+      "Art. 13": {
+        "title": "Transparency and provision of information to deployers",
+        "applies_to": "high-risk",
+        "status": "verified-secondary"
+      },
+      "Art. 14": {
+        "title": "Human oversight",
+        "applies_to": "high-risk",
+        "status": "verified-secondary"
+      },
+      "Art. 15": {
+        "title": "Accuracy, robustness and cybersecurity",
+        "applies_to": "high-risk",
+        "status": "verified-secondary"
+      },
+      "Art. 26": {
+        "title": "Obligations of deployers of high-risk AI systems (para. 5: monitor and suspend; para. 6: keep logs at least six months)",
+        "applies_to": "high-risk",
+        "status": "verified-secondary"
+      },
+      "Art. 3(23)": {
+        "title": "Definition of 'substantial modification'",
+        "applies_to": "definition",
+        "status": "verified-secondary"
+      },
+      "Art. 43(4)": {
+        "title": "Conformity assessment: a new assessment after a substantial modification",
+        "applies_to": "high-risk",
+        "status": "verified-secondary"
+      },
+      "Art. 49": {
+        "title": "Registration",
+        "applies_to": "high-risk",
+        "status": "verified-secondary"
+      },
+      "Art. 5": {
+        "title": "Prohibited AI practices",
+        "applies_to": "all AI systems",
+        "status": "verified-secondary"
+      },
+      "Art. 50": {
+        "title": "Transparency obligations for providers and deployers of certain AI systems",
+        "applies_to": "AI systems that interact with people, any risk class",
+        "status": "verified-secondary"
+      },
+      "Art. 6": {
+        "title": "Classification rules for high-risk AI systems",
+        "applies_to": "classification",
+        "status": "verified-secondary"
+      },
+      "Art. 72": {
+        "title": "Post-market monitoring by providers and post-market monitoring plan for high-risk AI systems",
+        "applies_to": "high-risk",
+        "status": "verified-secondary"
+      },
+      "Art. 73": {
+        "title": "Reporting of serious incidents",
+        "applies_to": "high-risk",
+        "status": "verified-secondary"
+      }
+    },
+    "other": {
+      "BIPA 740 ILCS 14/10": {
+        "title": "Illinois Biometric Information Privacy Act, definitions: 'biometric identifier' includes a voiceprint",
+        "status": "verified-secondary",
+        "url": "https://lig.ilga.gov/legislation/ilcs/documents/074000140K10.htm"
+      },
+      "OpenTelemetry GenAI semantic conventions": {
+        "title": "OpenTelemetry semantic conventions for generative AI and agent spans. The spec has moved to its own repository; check its stability status before pinning attribute names.",
+        "status": "verified",
+        "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+      },
+      "PCI DSS scope": {
+        "title": "PCI DSS: systems that store, process or transmit cardholder data, or connect to them, are in scope. Keeping card data away from the model and its tooling is how teams try to keep the AI stack out of the cardholder data environment; confirm scope with your assessor. No requirement number is cited because we did not verify one.",
+        "status": "unverified",
+        "url": "https://www.pcisecuritystandards.org/"
+      },
+      "RFC 8693": {
+        "title": "OAuth 2.0 Token Exchange; section 4.1 defines the 'act' (actor) claim used for delegation",
+        "status": "verified",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8693"
+      }
+    }
+  },
+  "mappings": {
+    "G1.1": {
+      "nist_ai_rmf": [
+        "GOVERN 1.6"
+      ],
+      "iso_42001": [
+        "A.4.2"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [
+        "Art. 49"
+      ],
+      "other": [],
+      "note": "ISO/IEC 42001 Annex A has no control named for an AI system inventory; A.4.2 (documenting the resources of an AI system) is the closest fit. Art. 49 registration in the EU database applies to high-risk systems only and does not replace an internal inventory."
+    },
+    "G1.2": {
+      "nist_ai_rmf": [
+        "GOVERN 2.1",
+        "GOVERN 2.3"
+      ],
+      "iso_42001": [
+        "A.3.2"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G1.3": {
+      "nist_ai_rmf": [
+        "MAP 1.4",
+        "MAP 3.1",
+        "MAP 3.2",
+        "MANAGE 1.1"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": [],
+      "note": "The kill date puts a date on the MANAGE 1.1 decision to proceed or stop."
+    },
+    "G1.4": {
+      "nist_ai_rmf": [
+        "MAP 4.1"
+      ],
+      "iso_42001": [
+        "A.4.3"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G1.5": {
+      "nist_ai_rmf": [
+        "MAP 2.1",
+        "MAP 3.3"
+      ],
+      "iso_42001": [
+        "A.6.2.2"
+      ],
+      "owasp_agentic": [
+        "ASI02"
+      ],
+      "eu_ai_act": [],
+      "other": [],
+      "note": "Listing tools and write targets is the precondition for scoping them to least agency (ASI02)."
+    },
+    "G1.6": {
+      "nist_ai_rmf": [
+        "GOVERN 1.3",
+        "MAP 1.5",
+        "MAP 5.1"
+      ],
+      "iso_42001": [
+        "A.5.2",
+        "A.5.4"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G1.7": {
+      "nist_ai_rmf": [
+        "GOVERN 1.1",
+        "MAP 1.1"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [],
+      "eu_ai_act": [
+        "Art. 5",
+        "Art. 6",
+        "Art. 50"
+      ],
+      "other": [
+        "BIPA 740 ILCS 14/10"
+      ],
+      "note": "Art. 50(1) requires that people are told they are interacting with an AI system unless that is obvious; it applies regardless of risk class. Application dates in the AI Act have been amended since 2024, so check the current consolidated text."
+    },
+    "G1.8": {
+      "nist_ai_rmf": [
+        "GOVERN 6.1",
+        "GOVERN 6.2"
+      ],
+      "iso_42001": [
+        "A.10.2",
+        "A.10.3"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G2.1": {
+      "nist_ai_rmf": [],
+      "iso_42001": [],
+      "owasp_agentic": [
+        "ASI03",
+        "T3"
+      ],
+      "eu_ai_act": [],
+      "other": [],
+      "note": "NIST AI RMF 1.0 and ISO/IEC 42001 Annex A do not address agent identity directly."
+    },
+    "G2.2": {
+      "nist_ai_rmf": [],
+      "iso_42001": [],
+      "owasp_agentic": [
+        "ASI03"
+      ],
+      "eu_ai_act": [],
+      "other": [
+        "RFC 8693"
+      ]
+    },
+    "G2.3": {
+      "nist_ai_rmf": [],
+      "iso_42001": [],
+      "owasp_agentic": [
+        "ASI02",
+        "ASI03",
+        "LLM06:2025"
+      ],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G2.4": {
+      "nist_ai_rmf": [
+        "MANAGE 2.4"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [
+        "ASI03",
+        "ASI10"
+      ],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G2.5": {
+      "nist_ai_rmf": [],
+      "iso_42001": [
+        "A.7.4"
+      ],
+      "owasp_agentic": [
+        "LLM09:2025"
+      ],
+      "eu_ai_act": [],
+      "other": [],
+      "note": "Partial fit: these cover data quality and wrong outputs in general, not the semantic-layer pattern itself."
+    },
+    "G2.6": {
+      "nist_ai_rmf": [
+        "MAP 2.2"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [
+        "LLM08:2025",
+        "LLM02:2025"
+      ],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G2.7": {
+      "nist_ai_rmf": [],
+      "iso_42001": [],
+      "owasp_agentic": [
+        "ASI01",
+        "LLM01:2025"
+      ],
+      "eu_ai_act": [],
+      "other": [],
+      "note": "Containment by design: the session that reads untrusted input cannot also reach sensitive data and a write or outbound channel."
+    },
+    "G2.8": {
+      "nist_ai_rmf": [],
+      "iso_42001": [],
+      "owasp_agentic": [
+        "ASI02",
+        "LLM06:2025"
+      ],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G2.9": {
+      "nist_ai_rmf": [
+        "GOVERN 3.2",
+        "MAP 3.5"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [
+        "ASI09",
+        "T10"
+      ],
+      "eu_ai_act": [
+        "Art. 14"
+      ],
+      "other": []
+    },
+    "G2.10": {
+      "nist_ai_rmf": [
+        "MEASURE 2.6"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": [],
+      "note": "MEASURE 2.6 asks that the system can fail safely. Version checks, idempotency and a defined reversal are how a write agent does that; no framework names these mechanisms."
+    },
+    "G2.11": {
+      "nist_ai_rmf": [
+        "MANAGE 3.1"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [
+        "ASI04",
+        "T17",
+        "ASI03"
+      ],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G2.12": {
+      "nist_ai_rmf": [
+        "GOVERN 6.1",
+        "MEASURE 2.10"
+      ],
+      "iso_42001": [
+        "A.10.3"
+      ],
+      "owasp_agentic": [
+        "LLM02:2025"
+      ],
+      "eu_ai_act": [],
+      "other": [
+        "PCI DSS scope"
+      ]
+    },
+    "G2.13": {
+      "nist_ai_rmf": [
+        "MEASURE 2.10"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [
+        "LLM02:2025"
+      ],
+      "eu_ai_act": [],
+      "other": [
+        "BIPA 740 ILCS 14/10"
+      ]
+    },
+    "G2.14": {
+      "nist_ai_rmf": [
+        "MEASURE 1.1",
+        "MEASURE 2.1",
+        "MAP 2.3"
+      ],
+      "iso_42001": [
+        "A.6.2.4"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G2.15": {
+      "nist_ai_rmf": [
+        "MEASURE 1.3",
+        "MEASURE 2.13"
+      ],
+      "iso_42001": [
+        "A.6.2.4"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G2.16": {
+      "nist_ai_rmf": [
+        "MAP 1.5",
+        "MEASURE 2.3"
+      ],
+      "iso_42001": [
+        "A.6.2.4"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G2.17": {
+      "nist_ai_rmf": [
+        "GOVERN 4.3",
+        "MEASURE 2.7"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [
+        "ASI01",
+        "ASI02",
+        "ASI03",
+        "ASI04",
+        "ASI05",
+        "ASI06",
+        "ASI07",
+        "ASI08",
+        "ASI09",
+        "ASI10"
+      ],
+      "eu_ai_act": [
+        "Art. 15"
+      ],
+      "other": []
+    },
+    "G3.1": {
+      "nist_ai_rmf": [
+        "MEASURE 2.3",
+        "MEASURE 2.5",
+        "MANAGE 1.1"
+      ],
+      "iso_42001": [
+        "A.6.2.4",
+        "A.6.2.5"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [
+        "Art. 15"
+      ],
+      "other": []
+    },
+    "G3.2": {
+      "nist_ai_rmf": [
+        "MEASURE 2.7",
+        "MANAGE 1.3",
+        "MANAGE 1.4"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [
+        "ASI01",
+        "ASI02",
+        "ASI03",
+        "ASI04",
+        "ASI05",
+        "ASI06",
+        "ASI07",
+        "ASI08",
+        "ASI09",
+        "ASI10"
+      ],
+      "eu_ai_act": [
+        "Art. 15"
+      ],
+      "other": [],
+      "note": "A waiver is the 'accepting' response in MANAGE 1.3, so record the residual risk it leaves (MANAGE 1.4)."
+    },
+    "G3.3": {
+      "nist_ai_rmf": [
+        "MEASURE 2.4"
+      ],
+      "iso_42001": [
+        "A.6.2.8"
+      ],
+      "owasp_agentic": [
+        "T8"
+      ],
+      "eu_ai_act": [
+        "Art. 12",
+        "Art. 26"
+      ],
+      "other": [
+        "OpenTelemetry GenAI semantic conventions"
+      ],
+      "note": "Art. 26(6): deployers of high-risk systems keep the logs they control for at least six months."
+    },
+    "G3.4": {
+      "nist_ai_rmf": [],
+      "iso_42001": [
+        "A.4.5"
+      ],
+      "owasp_agentic": [
+        "ASI03"
+      ],
+      "eu_ai_act": [],
+      "other": [],
+      "note": "Covers the per-agent identity at the model gateway. Cost attribution itself has no direct framework control."
+    },
+    "G3.5": {
+      "nist_ai_rmf": [],
+      "iso_42001": [
+        "A.4.5"
+      ],
+      "owasp_agentic": [
+        "T4",
+        "ASI02"
+      ],
+      "eu_ai_act": [],
+      "other": [],
+      "note": "Partial fit: spend budgets are an operating control; token and step caps limit resource overload."
+    },
+    "G3.6": {
+      "nist_ai_rmf": [
+        "GOVERN 6.2",
+        "MANAGE 3.1"
+      ],
+      "iso_42001": [
+        "A.10.3"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G3.7": {
+      "nist_ai_rmf": [
+        "MANAGE 2.4"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [
+        "ASI10"
+      ],
+      "eu_ai_act": [
+        "Art. 14"
+      ],
+      "other": [],
+      "note": "Art. 14(4)(e): a 'stop' button or similar procedure that brings a high-risk system to a halt in a safe state."
+    },
+    "G3.8": {
+      "nist_ai_rmf": [
+        "MANAGE 2.3",
+        "MANAGE 4.1",
+        "MANAGE 4.3"
+      ],
+      "iso_42001": [
+        "A.8.4"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [
+        "Art. 73"
+      ],
+      "other": []
+    },
+    "G3.9": {
+      "nist_ai_rmf": [
+        "MEASURE 2.3"
+      ],
+      "iso_42001": [
+        "A.6.2.4"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G4.1": {
+      "nist_ai_rmf": [
+        "GOVERN 3.2",
+        "MAP 3.5"
+      ],
+      "iso_42001": [
+        "A.6.2.5"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [
+        "Art. 14"
+      ],
+      "other": []
+    },
+    "G4.2": {
+      "nist_ai_rmf": [
+        "MEASURE 2.3"
+      ],
+      "iso_42001": [
+        "A.6.2.5"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "G4.3": {
+      "nist_ai_rmf": [
+        "MANAGE 2.4",
+        "MANAGE 4.1"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [],
+      "eu_ai_act": [
+        "Art. 14"
+      ],
+      "other": []
+    },
+    "G4.4": {
+      "nist_ai_rmf": [
+        "MAP 5.2",
+        "MEASURE 2.8"
+      ],
+      "iso_42001": [
+        "A.8.5"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [
+        "Art. 13"
+      ],
+      "other": [],
+      "note": "Art. 13 applies where a site operator is the deployer of a high-risk system supplied by headquarters; otherwise treat it as good practice."
+    },
+    "G4.5": {
+      "nist_ai_rmf": [
+        "MEASURE 2.4",
+        "MEASURE 3.1",
+        "MANAGE 4.1"
+      ],
+      "iso_42001": [
+        "A.6.2.6"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [
+        "Art. 72"
+      ],
+      "other": []
+    },
+    "G4.6": {
+      "nist_ai_rmf": [
+        "MANAGE 1.1"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "OP.1": {
+      "nist_ai_rmf": [
+        "MEASURE 1.2",
+        "MEASURE 2.13",
+        "MANAGE 2.2"
+      ],
+      "iso_42001": [
+        "A.6.2.6"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "OP.2": {
+      "nist_ai_rmf": [
+        "MANAGE 4.1",
+        "MANAGE 4.2"
+      ],
+      "iso_42001": [
+        "Main-body clause on planning of changes"
+      ],
+      "owasp_agentic": [],
+      "eu_ai_act": [
+        "Art. 3(23)",
+        "Art. 43(4)"
+      ],
+      "other": []
+    },
+    "OP.3": {
+      "nist_ai_rmf": [
+        "MANAGE 3.1",
+        "MANAGE 3.2"
+      ],
+      "iso_42001": [
+        "A.6.2.4",
+        "A.10.3"
+      ],
+      "owasp_agentic": [
+        "ASI04"
+      ],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "OP.4": {
+      "nist_ai_rmf": [
+        "GOVERN 1.5",
+        "GOVERN 1.6",
+        "GOVERN 1.7"
+      ],
+      "iso_42001": [],
+      "owasp_agentic": [],
+      "eu_ai_act": [],
+      "other": []
+    },
+    "RT.1": {
+      "nist_ai_rmf": [
+        "GOVERN 1.7",
+        "MANAGE 2.4"
+      ],
+      "iso_42001": [
+        "A.6.2.8"
+      ],
+      "owasp_agentic": [
+        "ASI03"
+      ],
+      "eu_ai_act": [
+        "Art. 26"
+      ],
+      "other": [],
+      "note": "No ISO/IEC 42001 Annex A control is dedicated to retirement; A.6.2.8 covers the event logs you archive. For high-risk systems the Art. 26(6) log-retention duty outlives the agent. Leftover identities and tokens are an ASI03 risk."
+    }
+  }
+}

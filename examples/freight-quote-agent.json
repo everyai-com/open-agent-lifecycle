@@ -1,0 +1,307 @@
+{
+  "schema_version": "0.1",
+  "id": "agent.ops.freight-quotes",
+  "name": "Freight quote agent",
+  "version": "2.1.3",
+  "description": "Reads the dispatch inbox, prices routes, checks truck availability, and drafts quotes that a person approves before they are sent.",
+  "lifecycle_state": "production",
+  "source": "built",
+  "channels": [
+    "email"
+  ],
+  "scope": {
+    "tenancy": "multi-site",
+    "sites": [
+      "dallas",
+      "houston",
+      "austin"
+    ],
+    "regions": [
+      "US-TX"
+    ]
+  },
+  "owners": {
+    "business": {
+      "name": "Priya Natarajan, Head of Sales Ops",
+      "kpi": "Enquiry-to-quote time and quote win rate"
+    },
+    "build": "Automation team",
+    "risk_approver": "Tom Alvarez, Director of IT"
+  },
+  "risk": {
+    "tier": 2,
+    "autonomy": "act_with_approval",
+    "customer_facing": true,
+    "reversible": false
+  },
+  "platform": {
+    "runtime": "Workers on your cloud account",
+    "dependencies": [
+      "mail provider",
+      "rates service"
+    ],
+    "exit_path": "Inbox and CRM keep working without the agent; drafts and traces live in your systems."
+  },
+  "models": [
+    {
+      "provider": "example-llm-provider",
+      "model": "general-model",
+      "version": "2026-08-01"
+    }
+  ],
+  "tools": [
+    {
+      "name": "crm.find_customer",
+      "writes": false
+    },
+    {
+      "name": "rates.price_route",
+      "writes": false
+    },
+    {
+      "name": "mail.send_quote",
+      "writes": true,
+      "system_of_record": "mail"
+    }
+  ],
+  "data": [
+    {
+      "class": "personal",
+      "systems": [
+        "CRM",
+        "mail"
+      ]
+    },
+    {
+      "class": "financial",
+      "systems": [
+        "rates service"
+      ]
+    }
+  ],
+  "identity": {
+    "principal": "svc-agent-freight-quotes@corp.example",
+    "delegation": "token-exchange",
+    "token_ttl_minutes": 10,
+    "revocation_layers": [
+      "idp-session",
+      "issued-tokens",
+      "vaulted-tokens",
+      "retrieval-acl",
+      "memory-and-caches"
+    ]
+  },
+  "kill_switch": {
+    "type": "identity-revocation",
+    "last_tested": "2026-09-30"
+  },
+  "evals": {
+    "suite": "quote-evals with 35 real failed quotes",
+    "pass_k": {
+      "k": 3,
+      "rate": 0.94
+    },
+    "judge_kappa": 0.81,
+    "threshold_signed_by": "Priya Natarajan",
+    "last_run": "2026-10-21"
+  },
+  "cost": {
+    "budget_monthly_usd": 900,
+    "alert_thresholds": [
+      0.8,
+      1
+    ],
+    "cost_per_success_usd": 0.07
+  },
+  "observability": {
+    "otel_service": "agent-freight-quotes",
+    "trace_content": "metadata"
+  },
+  "recertify_by": "2026-12-31",
+  "controls": {
+    "G1.1": {
+      "status": "pass",
+      "evidence": "evidence/g1.1.md"
+    },
+    "G1.2": {
+      "status": "pass",
+      "evidence": "evidence/g1.2.md"
+    },
+    "G1.3": {
+      "status": "pass",
+      "evidence": "evidence/g1.3.md"
+    },
+    "G1.4": {
+      "status": "pass",
+      "evidence": "evidence/g1.4.md"
+    },
+    "G1.5": {
+      "status": "pass",
+      "evidence": "evidence/g1.5.md"
+    },
+    "G1.6": {
+      "status": "pass",
+      "evidence": "evidence/g1.6.md"
+    },
+    "G1.7": {
+      "status": "pass",
+      "evidence": "evidence/g1.7.md"
+    },
+    "G1.8": {
+      "status": "pass",
+      "evidence": "evidence/g1.8.md"
+    },
+    "G2.1": {
+      "status": "pass",
+      "evidence": "evidence/g2.1.md"
+    },
+    "G2.2": {
+      "status": "pass",
+      "evidence": "evidence/g2.2.md"
+    },
+    "G2.3": {
+      "status": "pass",
+      "evidence": "evidence/g2.3.md"
+    },
+    "G2.4": {
+      "status": "pass",
+      "evidence": "evidence/g2.4.md"
+    },
+    "G2.5": {
+      "status": "pass",
+      "evidence": "evidence/g2.5.md"
+    },
+    "G2.6": {
+      "status": "pass",
+      "evidence": "evidence/g2.6.md"
+    },
+    "G2.7": {
+      "status": "pass",
+      "evidence": "evidence/g2.7.md"
+    },
+    "G2.8": {
+      "status": "pass",
+      "evidence": "evidence/g2.8.md"
+    },
+    "G2.9": {
+      "status": "pass",
+      "evidence": "evidence/g2.9.md"
+    },
+    "G2.10": {
+      "status": "pass",
+      "evidence": "evidence/g2.10.md"
+    },
+    "G2.11": {
+      "status": "pass",
+      "evidence": "evidence/g2.11.md"
+    },
+    "G2.12": {
+      "status": "pass",
+      "evidence": "evidence/g2.12.md"
+    },
+    "G2.13": {
+      "status": "pass",
+      "evidence": "evidence/g2.13.md"
+    },
+    "G2.14": {
+      "status": "pass",
+      "evidence": "evidence/g2.14.md"
+    },
+    "G2.15": {
+      "status": "pass",
+      "evidence": "evidence/g2.15.md"
+    },
+    "G2.16": {
+      "status": "pass",
+      "evidence": "evidence/g2.16.md"
+    },
+    "G2.17": {
+      "status": "pass",
+      "evidence": "evidence/g2.17.md"
+    },
+    "G3.1": {
+      "status": "pass",
+      "evidence": "evidence/g3.1.md"
+    },
+    "G3.2": {
+      "status": "pass",
+      "evidence": "evidence/g3.2.md"
+    },
+    "G3.3": {
+      "status": "pass",
+      "evidence": "evidence/g3.3.md"
+    },
+    "G3.4": {
+      "status": "pass",
+      "evidence": "evidence/g3.4.md"
+    },
+    "G3.5": {
+      "status": "pass",
+      "evidence": "evidence/g3.5.md"
+    },
+    "G3.6": {
+      "status": "pass",
+      "evidence": "evidence/g3.6.md"
+    },
+    "G3.7": {
+      "status": "pass",
+      "evidence": "evidence/g3.7.md"
+    },
+    "G3.8": {
+      "status": "pass",
+      "evidence": "evidence/g3.8.md"
+    },
+    "G3.9": {
+      "status": "n/a",
+      "reason": "Email agent, no voice."
+    },
+    "G4.1": {
+      "status": "pass",
+      "evidence": "evidence/g4.1.md"
+    },
+    "G4.2": {
+      "status": "waived",
+      "evidence": "evidence/g4.2.md",
+      "waiver": {
+        "business_owner": "Priya Natarajan",
+        "risk_approver": "Tom Alvarez",
+        "expires": "2027-03-31"
+      }
+    },
+    "G4.3": {
+      "status": "pass",
+      "evidence": "evidence/g4.3.md"
+    },
+    "G4.4": {
+      "status": "pass",
+      "evidence": "evidence/g4.4.md"
+    },
+    "G4.5": {
+      "status": "pass",
+      "evidence": "evidence/g4.5.md"
+    },
+    "G4.6": {
+      "status": "pass",
+      "evidence": "evidence/g4.6.md"
+    },
+    "OP.1": {
+      "status": "pass",
+      "evidence": "evidence/op.1.md"
+    },
+    "OP.2": {
+      "status": "pass",
+      "evidence": "evidence/op.2.md"
+    },
+    "OP.3": {
+      "status": "pass",
+      "evidence": "evidence/op.3.md"
+    },
+    "OP.4": {
+      "status": "pass",
+      "evidence": "evidence/op.4.md"
+    }
+  },
+  "links": {
+    "a2a_agent_card": "https://quotes.example.com/agent-card.json"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "open-agent-lifecycle",
+  "version": "0.1.0",
+  "description": "One governance record per AI agent, lifecycle gates that check it, and a crosswalk to NIST AI RMF, ISO/IEC 42001, OWASP agentic guidance and the EU AI Act.",
+  "type": "module",
+  "bin": {
+    "oal": "bin/oal.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "schema",
+    "gates",
+    "crosswalk",
+    "examples",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check:examples": "node bin/oal.mjs check examples/*.json --as-of 2026-10-23",
+    "crosswalk": "node src/crosswalk.mjs --write"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ai-agents",
+    "ai-governance",
+    "agent-registry",
+    "nist-ai-rmf",
+    "iso-42001",
+    "owasp",
+    "eu-ai-act",
+    "json-schema"
+  ],
+  "author": "MagicTeams.ai",
+  "license": "Apache-2.0"
+}

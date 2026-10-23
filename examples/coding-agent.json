@@ -1,0 +1,160 @@
+{
+  "schema_version": "0.1",
+  "id": "agent.eng.coding",
+  "name": "Internal coding agent",
+  "version": "0.3.0",
+  "description": "Opens pull requests for small internal changes; a person reviews and merges every one.",
+  "lifecycle_state": "design",
+  "source": "vendor",
+  "channels": [
+    "code"
+  ],
+  "owners": {
+    "business": {
+      "name": "Sam Ortiz, VP Engineering",
+      "kpi": "Lead time for small changes"
+    },
+    "build": "Developer platform",
+    "risk_approver": "Marcus Lee, CISO"
+  },
+  "risk": {
+    "tier": 1,
+    "autonomy": "suggest",
+    "customer_facing": false,
+    "reversible": true
+  },
+  "platform": {
+    "runtime": "Vendor coding agent in your CI",
+    "dependencies": [
+      "vendor agent",
+      "source host"
+    ],
+    "exit_path": "Pull requests are plain git; switching vendors keeps all history."
+  },
+  "tools": [
+    {
+      "name": "repo.open_pull_request",
+      "scopes": [
+        "contents:read",
+        "pull_requests:write"
+      ],
+      "writes": true,
+      "system_of_record": "source host"
+    }
+  ],
+  "data": [
+    {
+      "class": "internal",
+      "systems": [
+        "source host"
+      ]
+    }
+  ],
+  "identity": {
+    "principal": "svc-agent-coding@corp.example",
+    "delegation": "none",
+    "revocation_layers": [
+      "idp-session",
+      "issued-tokens"
+    ]
+  },
+  "kill_switch": {
+    "type": "platform-disable"
+  },
+  "controls": {
+    "G1.1": {
+      "status": "pass",
+      "evidence": "evidence/g1.1.md"
+    },
+    "G1.2": {
+      "status": "pass",
+      "evidence": "evidence/g1.2.md"
+    },
+    "G1.3": {
+      "status": "pass",
+      "evidence": "evidence/g1.3.md"
+    },
+    "G1.4": {
+      "status": "pass",
+      "evidence": "evidence/g1.4.md"
+    },
+    "G1.5": {
+      "status": "pass",
+      "evidence": "evidence/g1.5.md"
+    },
+    "G1.6": {
+      "status": "pass",
+      "evidence": "evidence/g1.6.md"
+    },
+    "G1.7": {
+      "status": "pass",
+      "evidence": "evidence/g1.7.md"
+    },
+    "G1.8": {
+      "status": "pass",
+      "evidence": "evidence/g1.8.md"
+    },
+    "G2.1": {
+      "status": "pass",
+      "evidence": "evidence/g2.1.md"
+    },
+    "G2.2": {
+      "status": "n/a",
+      "reason": "Acts under its own identity only; it never acts for a signed-in user."
+    },
+    "G2.3": {
+      "status": "pass",
+      "evidence": "evidence/g2.3.md"
+    },
+    "G2.4": {
+      "status": "pass",
+      "evidence": "evidence/g2.4.md"
+    },
+    "G2.5": {
+      "status": "n/a",
+      "reason": "Reports no business numbers."
+    },
+    "G2.6": {
+      "status": "n/a",
+      "reason": "No retrieval index; it reads the repository through the source host API under its own scopes."
+    },
+    "G2.7": {
+      "status": "open"
+    },
+    "G2.8": {
+      "status": "pass",
+      "evidence": "evidence/g2.8.md"
+    },
+    "G2.9": {
+      "status": "pass",
+      "evidence": "evidence/g2.9.md"
+    },
+    "G2.10": {
+      "status": "n/a",
+      "reason": "Opens pull requests only and cannot push to protected branches; closing the pull request is the reversal."
+    },
+    "G2.11": {
+      "status": "open"
+    },
+    "G2.12": {
+      "status": "pass",
+      "evidence": "evidence/g2.12.md"
+    },
+    "G2.13": {
+      "status": "n/a",
+      "reason": "Reads source code only; no personal data or voice."
+    },
+    "G2.14": {
+      "status": "open"
+    },
+    "G2.15": {
+      "status": "open"
+    },
+    "G2.16": {
+      "status": "open"
+    },
+    "G2.17": {
+      "status": "open"
+    }
+  }
+}

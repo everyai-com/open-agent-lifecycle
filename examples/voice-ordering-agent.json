@@ -1,0 +1,277 @@
+{
+  "schema_version": "0.1",
+  "id": "agent.ordering.voice",
+  "name": "Phone ordering agent",
+  "version": "1.4.0",
+  "description": "Takes phone orders for pickup and delivery and confirms the ticket. Payment goes to a secure payment step the agent cannot hear; allergy questions and anything unusual go to staff.",
+  "lifecycle_state": "build",
+  "source": "built",
+  "channels": [
+    "voice"
+  ],
+  "scope": {
+    "tenancy": "franchise",
+    "sites": [
+      "store-001",
+      "store-002",
+      "store-003"
+    ],
+    "regions": [
+      "US"
+    ]
+  },
+  "owners": {
+    "business": {
+      "name": "Dana Whitfield, VP Operations",
+      "kpi": "Phone orders completed without staff takeover, and ticket accuracy against the POS"
+    },
+    "build": "Platform engineering",
+    "risk_approver": "Marcus Lee, CISO"
+  },
+  "risk": {
+    "tier": 3,
+    "autonomy": "act_with_approval",
+    "customer_facing": true,
+    "reversible": true
+  },
+  "platform": {
+    "runtime": "In-house telephony gateway on your cloud",
+    "dependencies": [
+      "POS ordering API",
+      "speech-to-text provider"
+    ],
+    "exit_path": "Calls fall back to the store phone line; transcripts and evals are stored in your own warehouse."
+  },
+  "models": [
+    {
+      "provider": "example-llm-provider",
+      "model": "general-model",
+      "version": "2026-08-01"
+    },
+    {
+      "provider": "example-speech-provider",
+      "model": "stt-streaming",
+      "version": "3.2"
+    }
+  ],
+  "tools": [
+    {
+      "name": "menu.lookup",
+      "server": "pos-gateway",
+      "scopes": [
+        "menu:read"
+      ],
+      "writes": false
+    },
+    {
+      "name": "order.create_draft",
+      "server": "pos-gateway",
+      "scopes": [
+        "orders:draft"
+      ],
+      "writes": true,
+      "system_of_record": "POS"
+    },
+    {
+      "name": "handoff.to_staff",
+      "server": "telephony",
+      "scopes": [
+        "calls:transfer"
+      ],
+      "writes": true
+    }
+  ],
+  "data": [
+    {
+      "class": "personal",
+      "systems": [
+        "POS"
+      ]
+    },
+    {
+      "class": "voice",
+      "systems": [
+        "telephony"
+      ]
+    }
+  ],
+  "identity": {
+    "principal": "svc-agent-ordering-voice@corp.example",
+    "delegation": "none",
+    "token_ttl_minutes": 10,
+    "revocation_layers": [
+      "idp-session",
+      "issued-tokens",
+      "vaulted-tokens",
+      "memory-and-caches"
+    ]
+  },
+  "kill_switch": {
+    "type": "gateway-block",
+    "last_tested": "2026-10-14"
+  },
+  "evals": {
+    "suite": "voice-order-evals 0.1 plus 48 real failure transcripts",
+    "pass_k": {
+      "k": 3,
+      "rate": 0.91
+    },
+    "judge_kappa": 0.78,
+    "threshold_signed_by": "Dana Whitfield",
+    "last_run": "2026-10-20"
+  },
+  "cost": {
+    "budget_monthly_usd": 4200,
+    "alert_thresholds": [
+      0.8,
+      1
+    ],
+    "cost_per_success_usd": 0.21
+  },
+  "observability": {
+    "otel_service": "agent-ordering-voice",
+    "trace_content": "masked"
+  },
+  "recertify_by": "2027-01-15",
+  "links": {
+    "mcp_server": "https://pos-gateway.internal.example/mcp"
+  },
+  "controls": {
+    "G1.1": {
+      "status": "pass",
+      "evidence": "evidence/g1.1.md"
+    },
+    "G1.2": {
+      "status": "pass",
+      "evidence": "evidence/g1.2.md"
+    },
+    "G1.3": {
+      "status": "pass",
+      "evidence": "evidence/g1.3.md"
+    },
+    "G1.4": {
+      "status": "pass",
+      "evidence": "evidence/g1.4.md"
+    },
+    "G1.5": {
+      "status": "pass",
+      "evidence": "evidence/g1.5.md"
+    },
+    "G1.6": {
+      "status": "pass",
+      "evidence": "evidence/g1.6.md"
+    },
+    "G1.7": {
+      "status": "pass",
+      "evidence": "evidence/g1.7.md"
+    },
+    "G1.8": {
+      "status": "pass",
+      "evidence": "evidence/g1.8.md"
+    },
+    "G2.1": {
+      "status": "pass",
+      "evidence": "evidence/g2.1.md"
+    },
+    "G2.2": {
+      "status": "pass",
+      "evidence": "evidence/g2.2.md"
+    },
+    "G2.3": {
+      "status": "pass",
+      "evidence": "evidence/g2.3.md"
+    },
+    "G2.4": {
+      "status": "pass",
+      "evidence": "evidence/g2.4.md"
+    },
+    "G2.5": {
+      "status": "n/a",
+      "reason": "The agent reads the menu and writes draft orders; it reports no business numbers."
+    },
+    "G2.6": {
+      "status": "n/a",
+      "reason": "No document retrieval; menu comes from a typed API."
+    },
+    "G2.7": {
+      "status": "pass",
+      "evidence": "evidence/g2.7.md"
+    },
+    "G2.8": {
+      "status": "pass",
+      "evidence": "evidence/g2.8.md"
+    },
+    "G2.9": {
+      "status": "pass",
+      "evidence": "evidence/g2.9.md"
+    },
+    "G2.10": {
+      "status": "pass",
+      "evidence": "evidence/g2.10.md"
+    },
+    "G2.11": {
+      "status": "pass",
+      "evidence": "evidence/g2.11.md"
+    },
+    "G2.12": {
+      "status": "pass",
+      "evidence": "evidence/g2.12.md"
+    },
+    "G2.13": {
+      "status": "pass",
+      "evidence": "evidence/g2.13.md"
+    },
+    "G2.14": {
+      "status": "pass",
+      "evidence": "evidence/g2.14.md"
+    },
+    "G2.15": {
+      "status": "pass",
+      "evidence": "evidence/g2.15.md"
+    },
+    "G2.16": {
+      "status": "pass",
+      "evidence": "evidence/g2.16.md"
+    },
+    "G2.17": {
+      "status": "pass",
+      "evidence": "evidence/g2.17.md"
+    },
+    "G3.1": {
+      "status": "pass",
+      "evidence": "evidence/g3.1.md"
+    },
+    "G3.2": {
+      "status": "pass",
+      "evidence": "evidence/g3.2.md"
+    },
+    "G3.3": {
+      "status": "pass",
+      "evidence": "evidence/g3.3.md"
+    },
+    "G3.4": {
+      "status": "pass",
+      "evidence": "evidence/g3.4.md"
+    },
+    "G3.5": {
+      "status": "pass",
+      "evidence": "evidence/g3.5.md"
+    },
+    "G3.6": {
+      "status": "pass",
+      "evidence": "evidence/g3.6.md"
+    },
+    "G3.7": {
+      "status": "pass",
+      "evidence": "evidence/g3.7.md"
+    },
+    "G3.8": {
+      "status": "pass",
+      "evidence": "evidence/g3.8.md"
+    },
+    "G3.9": {
+      "status": "pass",
+      "evidence": "evidence/g3.9.md"
+    }
+  }
+}

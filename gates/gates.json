@@ -1,0 +1,64 @@
+{
+  "$comment": "Open Agent Lifecycle v0.1 gate controls. Each control must be pass (with evidence), n/a (with a reason), or waived (by a named business owner and a different named risk approver, with an expiry date) before an agent moves past its gate. Gate 'state' is the lifecycle state the gate unlocks. Control fields: 'record' lists Agent Record paths that must be filled in for a pass; 'appliesTo' limits a control to agents on that channel; 'due' names a record date that must not have passed.",
+  "version": "0.1.0",
+  "gates": [
+    { "id": "G1", "name": "Intake", "before": "any design work", "state": "design" },
+    { "id": "G2", "name": "Design", "before": "build starts", "state": "build" },
+    { "id": "G3", "name": "Offline ready", "before": "any user or site sees the agent", "state": "pilot" },
+    { "id": "G4", "name": "Pilot", "before": "wider rollout", "state": "production" },
+    { "id": "OP", "name": "Operate", "before": "each quarterly recertification", "state": "production" },
+    { "id": "RT", "name": "Retire", "before": "the agent is deregistered", "state": "retired" }
+  ],
+  "controls": [
+    { "id": "G1.1", "gate": "G1", "title": "Registered in the inventory with id, name, version, channel, and source (built, bought, vendor, or staff-built)", "evidence": "registry record", "record": ["id", "name", "version", "channels", "source"] },
+    { "id": "G1.2", "gate": "G1", "title": "Named business owner accountable for a business number, plus a build owner and a risk approver", "evidence": "registry record", "record": ["owners.business.name", "owners.business.kpi", "owners.build", "owners.risk_approver"] },
+    { "id": "G1.3", "gate": "G1", "title": "Value hypothesis, KPI baseline method signed by finance, target, and kill date", "evidence": "business case" },
+    { "id": "G1.4", "gate": "G1", "title": "Data classes the agent touches are declared (payment, personal, financial, employee, voice)", "evidence": "registry record", "record": ["data"] },
+    { "id": "G1.5", "gate": "G1", "title": "Actions the agent can take and the systems of record it writes to are listed", "evidence": "registry record", "record": ["tools"] },
+    { "id": "G1.6", "gate": "G1", "title": "Risk tier set from autonomy, data class, customer exposure, and reversibility", "evidence": "registry record", "record": ["risk.tier", "risk.autonomy"] },
+    { "id": "G1.7", "gate": "G1", "title": "Regulated surfaces flagged: hiring and scheduling decisions, payments, voice biometrics, outbound calls, EU users, marketing claims", "evidence": "risk assessment" },
+    { "id": "G1.8", "gate": "G1", "title": "Platform dependency and exit path recorded for anything the agent relies on but you do not own", "evidence": "registry record", "record": ["platform.exit_path"] },
+
+    { "id": "G2.1", "gate": "G2", "title": "Agent has its own non-human identity in your identity provider; no shared service accounts", "evidence": "identity design", "record": ["identity.principal"] },
+    { "id": "G2.2", "gate": "G2", "title": "Acting for a user uses short-lived delegated tokens (user as subject, agent as actor, 5 to 15 minutes); raw user tokens are never forwarded", "evidence": "identity design", "record": ["identity.delegation", "identity.token_ttl_minutes"] },
+    { "id": "G2.3", "gate": "G2", "title": "Least-privilege scope per tool; writes run under the real user's permissions in the target system", "evidence": "tool manifest" },
+    { "id": "G2.4", "gate": "G2", "title": "Revocation plan reaches every layer: identity session, issued tokens, stored third-party tokens, retrieval access lists, agent memory and caches", "evidence": "identity design", "record": ["identity.revocation_layers"] },
+    { "id": "G2.5", "gate": "G2", "title": "Business numbers come through a semantic layer, not free text-to-SQL on raw tables", "evidence": "data design" },
+    { "id": "G2.6", "gate": "G2", "title": "Retrieval is permission-filtered inside the store, access-list sync delay documented, and the agent abstains when context does not support an answer", "evidence": "data design" },
+    { "id": "G2.7", "gate": "G2", "title": "No session combines untrusted input, sensitive data, and a write or outbound channel; read and write agents are split", "evidence": "threat model" },
+    { "id": "G2.8", "gate": "G2", "title": "Write agents accept only schema-validated intents through narrow tools, not generic update", "evidence": "tool manifest" },
+    { "id": "G2.9", "gate": "G2", "title": "Approvals bind to the exact action: hashed intent, single-use token with expiry, card rendered from the intent, approver authority re-checked at execution", "evidence": "approval design" },
+    { "id": "G2.10", "gate": "G2", "title": "Writes are version-checked (If-Match), never blind-retried, idempotent, simulated first, and have a defined reversal", "evidence": "tool manifest" },
+    { "id": "G2.11", "gate": "G2", "title": "All tool calls go through a gateway that holds the credentials; tool definitions pinned by hash; outbound domains allowlisted and monitored", "evidence": "gateway config" },
+    { "id": "G2.12", "gate": "G2", "title": "Model and feature checked against the provider contract for retention and training; payment card data never reaches a model", "evidence": "data processing review" },
+    { "id": "G2.13", "gate": "G2", "title": "Personal data sent to tracing, eval sets, or tool servers is redacted or covered by the same contracts; voice uses speech recognition only, never voiceprints", "evidence": "data processing review" },
+    { "id": "G2.14", "gate": "G2", "title": "Eval seed set of 20 to 50 real failures from your own history, each agreed by two domain experts", "evidence": "eval suite", "record": ["evals.suite"] },
+    { "id": "G2.15", "gate": "G2", "title": "Graders: code first, model judge second with judge-human agreement (kappa) of at least 0.7 on 100 to 200 expert-labelled samples", "evidence": "eval suite" },
+    { "id": "G2.16", "gate": "G2", "title": "Thresholds signed by the business owner, including a pass^k floor and a critical-error ceiling; replay neutralises side effects", "evidence": "eval plan", "record": ["evals.threshold_signed_by"] },
+    { "id": "G2.17", "gate": "G2", "title": "Red-team plan mapped to the OWASP Top 10 for Agentic Applications, plus abuse and prank inputs for customer-facing agents", "evidence": "red-team plan" },
+
+    { "id": "G3.1", "gate": "G3", "title": "Evals meet thresholds; the regression suite runs in CI on every prompt, model, tool, and index change", "evidence": "eval report", "record": ["evals.pass_k", "evals.last_run"] },
+    { "id": "G3.2", "gate": "G3", "title": "Red-team passed, with findings fixed or waived", "evidence": "red-team report" },
+    { "id": "G3.3", "gate": "G3", "title": "OpenTelemetry GenAI traces from day one, with content masked inside your boundary", "evidence": "trace sample", "record": ["observability.otel_service"] },
+    { "id": "G3.4", "gate": "G3", "title": "Every model call goes through a gateway with verified per-agent identity; cost tagged per agent and workload", "evidence": "gateway config" },
+    { "id": "G3.5", "gate": "G3", "title": "Budgets at about 110 to 120 percent of baseline with 80 and 100 percent alerts, plus per-request token and step caps", "evidence": "budget config", "record": ["cost.budget_monthly_usd"] },
+    { "id": "G3.6", "gate": "G3", "title": "Provider failover tested between turns", "evidence": "test record" },
+    { "id": "G3.7", "gate": "G3", "title": "Kill switch tested, and its type recorded (identity revocation, gateway block, or platform disable)", "evidence": "test record", "record": ["kill_switch.type", "kill_switch.last_tested"] },
+    { "id": "G3.8", "gate": "G3", "title": "Runbook written: rollback per lever (prompt, model, index, tool) and incident steps (take model offline, quarantine session, pull index item)", "evidence": "runbook" },
+    { "id": "G3.9", "gate": "G3", "title": "Voice agents meet the latency budget (about 800 ms from end of speech to first reply), measured at p95", "evidence": "latency report", "appliesTo": "voice" },
+
+    { "id": "G4.1", "gate": "G4", "title": "Autonomy staged shadow, then assisted, then autonomous, and autonomous only for low-risk intents", "evidence": "rollout plan" },
+    { "id": "G4.2", "gate": "G4", "title": "Pilot sites run next to matched control sites", "evidence": "pilot design" },
+    { "id": "G4.3", "gate": "G4", "title": "Per-site feature flag, human takeover, and site-level override", "evidence": "rollout plan" },
+    { "id": "G4.4", "gate": "G4", "title": "Each tenant or site owner sees the same numbers headquarters sees for their sites: baseline vs after, overrides, escalations, cost per successful outcome", "evidence": "dashboard" },
+    { "id": "G4.5", "gate": "G4", "title": "Live-sample evals in production, because failures can return success codes", "evidence": "eval report" },
+    { "id": "G4.6", "gate": "G4", "title": "Go, iterate, or stop decision on the pre-agreed date, with statistically credible lift against control", "evidence": "decision record" },
+
+    { "id": "OP.1", "gate": "OP", "title": "Quality reported as pass^k and judge agreement (kappa), never raw percent agreement; value as cost per successful outcome", "evidence": "quarterly report", "record": ["cost.cost_per_success_usd"] },
+    { "id": "OP.2", "gate": "OP", "title": "Materiality rubric applied to every change; re-approval when it triggers", "evidence": "change log" },
+    { "id": "OP.3", "gate": "OP", "title": "Model versions pinned; upgrades pass regression evals first", "evidence": "registry record", "record": ["models"] },
+    { "id": "OP.4", "gate": "OP", "title": "Quarterly recertification of owner, tier, permissions, and eval currency; dormant agents retired", "evidence": "registry record", "record": ["recertify_by"], "due": "recertify_by" },
+
+    { "id": "RT.1", "gate": "RT", "title": "Retirement revokes every identity layer, archives logs, and deregisters the agent", "evidence": "decommission record" }
+  ]
+}
