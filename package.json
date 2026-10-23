@@ -34,5 +34,13 @@
     "json-schema"
   ],
   "author": "MagicTeams.ai",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/everyai-com/open-agent-lifecycle.git"
+  },
+  "homepage": "https://github.com/everyai-com/open-agent-lifecycle#readme",
+  "bugs": {
+    "url": "https://github.com/everyai-com/open-agent-lifecycle/issues"
+  }
 }

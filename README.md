@@ -33,7 +33,7 @@ This repository is that record, plus the gates and a CLI that checks it.
 You need Node.js 20 or later. There is nothing to install; the package is not on npm yet.
 
 ```sh
-git clone <this repository> open-agent-lifecycle
+git clone https://github.com/everyai-com/open-agent-lifecycle.git
 cd open-agent-lifecycle
 node bin/oal.mjs check examples/voice-ordering-agent.json --gate G3
 ```
