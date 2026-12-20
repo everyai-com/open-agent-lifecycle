@@ -1,0 +1,15 @@
+# flare.yml: open-agent-lifecycle CI on Flare. Mirrors .github/workflows/ci.yml.
+# node 20/22 matrix collapses to the runner's node (no toolchain install in native mode).
+jobs:
+  test:
+    steps:
+      - run: node --version
+      - run: npm test
+      # The examples are a snapshot dated 2026-10-23; keep --as-of so waivers do not expire in CI.
+      - run: |
+          for record in examples/*.json; do
+            node bin/oal.mjs check "$record" --as-of 2026-10-23
+          done
+      - run: |
+          node src/crosswalk.mjs --write
+          git diff --exit-code crosswalk/crosswalk.md
